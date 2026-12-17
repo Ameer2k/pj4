@@ -34,3 +34,12 @@ class RecipeListView(ListView):
     model = Recipe
     template_name = 'recipe_list.html'
     context_object_name = 'recipes'
+
+class MyRecipeListView(LoginRequiredMixin, ListView):
+    model = Recipe
+    template_name = 'my_recipes.html'
+    context_object_name = 'recipes'
+
+    def get_queryset(self):
+        return Recipe.objects.filter(created_by=self.request.user)
+
