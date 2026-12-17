@@ -30,3 +30,7 @@ class CategoryCreateView(LoginRequiredMixin, CreateView):
     form_class = CategoryForm
     success_url = '/categories/'
 
+class RecipeListView(ListView):
+    model = Recipe
+    template_name = 'recipe_list.html'
+    context_object_name = 'recipes'
