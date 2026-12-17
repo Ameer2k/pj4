@@ -43,3 +43,8 @@ class MyRecipeListView(LoginRequiredMixin, ListView):
     def get_queryset(self):
         return Recipe.objects.filter(created_by=self.request.user)
 
+class RecipeDetailView(DetailView):
+    model = Recipe
+    template_name = 'recipe_details.html'
+    context_object_name = 'recipe'
+    pk_url_kwarg = 'recipe_id'
