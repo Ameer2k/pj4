@@ -73,3 +73,12 @@ class RecipeUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     def get_success_url(self):
         return f'/recipes/{self.object.id}/'
 
+class RecipeDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = Recipe
+    template_name = 'confirm_delete.html'
+    success_url = '/recipes/'
+    pk_url_kwarg = 'recipe_id'
+
+    def test_func(self):  # only the owner can delete
+        return self.get_object().created_by == self.request.user
+
