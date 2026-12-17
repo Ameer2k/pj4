@@ -18,3 +18,9 @@ class CategoryListView(ListView):
     template_name = 'category_list.html'
     context_object_name = 'categories'
 
+class CategoryDetailView(DetailView):
+    model = Category
+    template_name = 'category_details.html'
+    context_object_name = 'category'
+    pk_url_kwarg = 'category_id'
+
