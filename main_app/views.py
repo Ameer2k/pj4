@@ -24,3 +24,9 @@ class CategoryDetailView(DetailView):
     context_object_name = 'category'
     pk_url_kwarg = 'category_id'
 
+class CategoryCreateView(LoginRequiredMixin, CreateView):
+    model = Category
+    template_name = 'category_form.html'
+    form_class = CategoryForm
+    success_url = '/categories/'
+
