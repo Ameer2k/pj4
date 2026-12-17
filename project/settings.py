@@ -138,10 +138,6 @@ LOGIN_REDIRECT_URL = "/"       # after successful login
 LOGOUT_REDIRECT_URL = "login"     # after logout
 
 
-AUTH_USER_MODEL = "main_app.CustomUser"
-
-
-
 import os
 from dotenv import load_dotenv
 
