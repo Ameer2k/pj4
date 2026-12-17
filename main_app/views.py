@@ -60,3 +60,16 @@ class RecipeCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         return f'/recipes/{self.object.id}/'
+
+class RecipeUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = Recipe
+    template_name = 'recipe_form.html'
+    form_class = RecipeForm
+    pk_url_kwarg = 'recipe_id'
+
+    def test_func(self):  # only the owner can edit
+        return self.get_object().created_by == self.request.user
+
+    def get_success_url(self):
+        return f'/recipes/{self.object.id}/'
+
