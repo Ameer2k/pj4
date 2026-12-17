@@ -48,3 +48,15 @@ class RecipeDetailView(DetailView):
     template_name = 'recipe_details.html'
     context_object_name = 'recipe'
     pk_url_kwarg = 'recipe_id'
+
+class RecipeCreateView(LoginRequiredMixin, CreateView):
+    model = Recipe
+    template_name = 'recipe_form.html'
+    form_class = RecipeForm
+
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return f'/recipes/{self.object.id}/'
