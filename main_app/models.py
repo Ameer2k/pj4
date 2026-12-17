@@ -14,3 +14,32 @@ class Category(models.Model):
         db_table = 'categories'
         verbose_name_plural = 'Categories'
         ordering = ['name']
+
+
+class Recipe(models.Model):
+    title = models.CharField(max_length=150)
+    description = models.TextField()
+    ingredients = models.TextField(help_text='One ingredient per line')
+    instructions = models.TextField()
+    prep_time = models.PositiveIntegerField(help_text='In minutes', validators=[
+        MinValueValidator(1),
+        MaxValueValidator(1440)
+    ])
+    servings = models.PositiveIntegerField(default=1, validators=[
+        MinValueValidator(1),
+        MaxValueValidator(100)
+    ])
+    image_url = models.URLField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    # ForeignKey(): 1 to many relationships
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='recipes')
+    created_by = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='recipes_created')
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        db_table = 'recipes'
+        ordering = ['-created_at']
+
