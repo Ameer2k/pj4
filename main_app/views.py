@@ -12,3 +12,9 @@ class HomepageView(ListView):
     model = Recipe
     template_name = 'homepage.html'
     context_object_name = 'recipes'
+
+class CategoryListView(ListView):
+    model = Category
+    template_name = 'category_list.html'
+    context_object_name = 'categories'
+
