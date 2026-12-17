@@ -43,3 +43,21 @@ class Recipe(models.Model):
         db_table = 'recipes'
         ordering = ['-created_at']
 
+
+class Review(models.Model):
+    rating = models.PositiveIntegerField(validators=[
+        MinValueValidator(1),
+        MaxValueValidator(5)
+    ])
+    comment = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name='reviews')
+    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='reviews_written')
+
+    def __str__(self):
+        return f'{self.recipe.title} - {self.rating}/5'
+
+    class Meta:
+        db_table = 'reviews'
+        ordering = ['-created_at']
