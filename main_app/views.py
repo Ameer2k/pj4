@@ -1,9 +1,14 @@
-from django.shortcuts import render, redirect
-from django.views.decorators.http import require_POST
- 
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+
+from .models import Category, Recipe, Review
+from .forms import CategoryForm, RecipeForm, ReviewForm
 
 
 
+from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 
-
-
+class HomepageView(ListView):
+    model = Recipe
+    template_name = 'homepage.html'
+    context_object_name = 'recipes'
