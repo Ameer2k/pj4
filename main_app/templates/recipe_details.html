@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Recipe Details</h1>
+
+    <p>Title: {{recipe.title}}</p>
+    <p>Category: <a href="/categories/{{recipe.category.id}}">{{recipe.category.name}}</a></p>
+    <p>By: {{recipe.created_by.username}}</p>
+    <p>Prep time: {{recipe.prep_time}} min</p>
+    <p>Servings: {{recipe.servings}}</p>
+    <p>Description: {{recipe.description}}</p>
+    <p>Ingredients: {{recipe.ingredients|linebreaksbr}}</p>
+    <p>Instructions: {{recipe.instructions|linebreaksbr}}</p>
+
+    {% if user == recipe.created_by %}
+    <a href="/recipes/{{recipe.id}}/edit">Edit Recipe</a>
+
+    <form action="/recipes/{{recipe.id}}/delete/" method='post'>
+        {% csrf_token %}
+        <button>Delete Recipe</button>
+    </form>
+    {% endif %}
+
+    <h2>Reviews</h2>
+    {% if user.is_authenticated %}
+    <a href="/recipes/{{recipe.id}}/reviews/create">Write a Review</a>
+    {% endif %}
+
+    {% for one_review in recipe.reviews.all %}
+        <p>{{one_review.user.username}}: {{one_review.rating}}/5</p>
+        <p>{{one_review.comment}}</p>
+
+        {% if user == one_review.user %}
+        <a href="/reviews/{{one_review.id}}/edit">Edit Review</a>
+        <form action="/reviews/{{one_review.id}}/delete/" method='post'>
+            {% csrf_token %}
+            <button>Delete Review</button>
+        </form>
+        {% endif %}
+
+        {% empty %}
+        <p>No Reviews Yet</p>
+    {% endfor %}
+{% endblock content %}
