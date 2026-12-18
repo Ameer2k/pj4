@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>My Recipes</h1>
+    {% for one_recipe in recipes %}
+        <p>Title: {{one_recipe.title}}</p>
+        <p>Category: {{one_recipe.category.name}}</p>
+        <a href="/recipes/{{one_recipe.id}}">See Recipe Details</a>
+
+
+        {% empty %}
+        <p>You have no recipes yet</p>
+    {% endfor %}
+{% endblock content %}
