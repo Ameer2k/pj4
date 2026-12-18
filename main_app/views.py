@@ -106,3 +106,14 @@ class ReviewUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
 
     def get_success_url(self):
         return f'/recipes/{self.object.recipe.id}/'
+
+class ReviewDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = Review
+    template_name = 'confirm_delete.html'
+    pk_url_kwarg = 'review_id'
+
+    def test_func(self):  # only the author can delete
+        return self.get_object().user == self.request.user
+
+    def get_success_url(self):
+        return f'/recipes/{self.object.recipe.id}/'
