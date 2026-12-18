@@ -82,3 +82,16 @@ class RecipeDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     def test_func(self):  # only the owner can delete
         return self.get_object().created_by == self.request.user
 
+class ReviewCreateView(LoginRequiredMixin, CreateView):
+    model = Review
+    template_name = 'review_form.html'
+    form_class = ReviewForm
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        form.instance.recipe = Recipe.objects.get(id=self.kwargs['recipe_id'])
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return f'/recipes/{self.object.recipe.id}/'
+
