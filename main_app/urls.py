@@ -15,4 +15,10 @@ urlpatterns = [
    path('recipes/<int:recipe_id>/', views.RecipeDetailView.as_view()),
    path('recipes/<int:recipe_id>/edit/', views.RecipeUpdateView.as_view()),
    path('recipes/<int:recipe_id>/delete/', views.RecipeDeleteView.as_view()),
+
+   path('recipes/<int:recipe_id>/reviews/create/', views.ReviewCreateView.as_view()),
+   path('reviews/<int:review_id>/edit/', views.ReviewUpdateView.as_view()),
+   path('reviews/<int:review_id>/delete/', views.ReviewDeleteView.as_view()),
+
+   path('auth/sign-up/', views.SignUpView.as_view()),
 ]
