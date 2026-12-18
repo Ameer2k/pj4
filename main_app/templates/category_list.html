@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>All Categories</h1>
+    {% for one_category in categories %}
+        <p>Name: {{one_category.name}}</p>
+        <a href="/categories/{{one_category.id}}">See Category Details</a>
+
+
+        {% empty %}
+        <p>No Categories Yet</p>
+    {% endfor %}
+{% endblock content %}
