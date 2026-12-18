@@ -95,3 +95,14 @@ class ReviewCreateView(LoginRequiredMixin, CreateView):
     def get_success_url(self):
         return f'/recipes/{self.object.recipe.id}/'
 
+class ReviewUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = Review
+    template_name = 'review_form.html'
+    form_class = ReviewForm
+    pk_url_kwarg = 'review_id'
+
+    def test_func(self):  # only the author can edit
+        return self.get_object().user == self.request.user
+
+    def get_success_url(self):
+        return f'/recipes/{self.object.recipe.id}/'
