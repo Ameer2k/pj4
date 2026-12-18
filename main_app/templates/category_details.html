@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Category Details</h1>
+
+    <p>Name: {{category.name}}</p>
+    <p>Description: {{category.description}}</p>
+
+    <h2>Recipes</h2>
+    {% for one_recipe in category.recipes.all %}
+        <p>Title: {{one_recipe.title}}</p>
+        <a href="/recipes/{{one_recipe.id}}">See Recipe Details</a>
+
+        {% empty %}
+        <p>No Recipes In This Category Yet</p>
+    {% endfor %}
+{% endblock content %}
