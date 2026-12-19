@@ -1,17 +1,26 @@
 {% extends "base.html" %}
+{% load static %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'main_app/recipe-pages.css' %}">
+{% endblock extra_css %}
 
 {% block content %}
-    <h1>All Recipes</h1>
-    {% for one_recipe in recipes %}
-        <p>Title: {{one_recipe.title}}</p>
-        <p>Category: {{one_recipe.category.name}}</p>
-        <p>Prep time: {{one_recipe.prep_time}} min</p>
-        <p>By: {{one_recipe.created_by.username}}</p>
-        <a href="/recipes/{{one_recipe.id}}">See Recipe Details</a>
+    <main class="recipe-pages">
+        <h1 class="recipe-page-title">All Recipes</h1>
+        <div class="recipe-list-grid">
+            {% for one_recipe in recipes %}
+                <article class="recipe-list-card">
+                    <h2 class="recipe-card-title">{{one_recipe.title}}</h2>
+                    <p class="recipe-card-category">{{one_recipe.category.name}}</p>
+                    <p class="recipe-card-meta">Prep time: {{one_recipe.prep_time}} min</p>
+                    <p class="recipe-card-meta">By: {{one_recipe.created_by.username}}</p>
+                    <a class="recipe-card-link" href="/recipes/{{one_recipe.id}}">See Recipe Details</a>
+                </article>
+            {% empty %}
+                <p class="recipe-list-empty">No Recipes Yet</p>
+            {% endfor %}
+        </div>
+    </main>
 
-
-        {% empty %}
-        <p>No Recipes Yet</p>
-    {% endfor %}
 {% endblock content %}
