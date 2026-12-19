@@ -1,9 +1,14 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'main_app/review.css' %}">
+{% endblock extra_css %}
 
 {% block content %}
-    <h1>{{ form.instance.pk|yesno:"Update,Create" }} Review</h1>
+    <h1 class="review-title">{{ form.instance.pk|yesno:"Update,Create" }} Review</h1>
 
-    <form method='post'>
+    <form class="review-form" method='post'>
         {% csrf_token %}
         {{form.as_p}}
         <button>{{ form.instance.pk|yesno:"Update,Create" }} Review</button>
