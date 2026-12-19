@@ -89,7 +89,7 @@
 }
 
 .recipe-edit-link,
-.recipe-delete-form button {
+.recipe-delete-link {
     display: inline-block;
     padding: 10px 16px;
     border: 0;
@@ -104,30 +104,25 @@
     transition: background-color 150ms ease, transform 150ms ease;
 }
 
-.recipe-edit-link:hover,
-.recipe-delete-form button:hover {
+.recipe-edit-link:hover {
     transform: translateY(-1px);
     background: #28553a;
 }
 
-.recipe-delete-form button {
+.recipe-delete-link {
     border: 1px solid #e0c6c1;
     background: #fff;
     color: #9a4037;
 }
 
-.recipe-delete-form button:hover {
+.recipe-delete-link:hover {
     background: #fbefed;
 }
 
 .recipe-edit-link:focus-visible,
-.recipe-delete-form button:focus-visible {
+.recipe-delete-link:focus-visible {
     outline: 3px solid #9dbb9c;
     outline-offset: 3px;
-}
-
-.recipe-delete-form {
-    margin: 0;
 }
 
 @media (max-width: 600px) {
@@ -143,7 +138,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .recipe-edit-link,
-    .recipe-delete-form button {
+    .recipe-delete-link {
         transition: none;
     }
 }

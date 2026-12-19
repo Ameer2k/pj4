@@ -1,18 +1,30 @@
 {% extends "base.html" %}
+{% load static %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'main_app/category-pages.css' %}">
+{% endblock extra_css %}
 
 {% block content %}
-    <h1>Category Details</h1>
+    <main class="category-page">
+        <section class="category-detail-card">
+            <h1 class="category-page-title">Category Details</h1>
+            <p class="category-detail-name">{{category.name}}</p>
+            <p class="category-detail-description">{{category.description}}</p>
+        </section>
 
-    <p>Name: {{category.name}}</p>
-    <p>Description: {{category.description}}</p>
-
-    <h2>Recipes</h2>
-    {% for one_recipe in category.recipes.all %}
-        <p>Title: {{one_recipe.title}}</p>
-        <a href="/recipes/{{one_recipe.id}}">See Recipe Details</a>
-
-        {% empty %}
-        <p>No Recipes In This Category Yet</p>
-    {% endfor %}
+        <section class="category-recipes">
+            <h2>Recipes in this category</h2>
+            <div class="category-recipe-grid">
+                {% for one_recipe in category.recipes.all %}
+                    <article class="category-recipe-card">
+                        <h3>{{one_recipe.title}}</h3>
+                        <a class="category-card-link" href="/recipes/{{one_recipe.id}}">See Recipe Details</a>
+                    </article>
+                {% empty %}
+                    <p class="category-empty">No Recipes In This Category Yet</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
 {% endblock content %}

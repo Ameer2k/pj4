@@ -25,11 +25,7 @@
             {% if user == recipe.created_by %}
             <div class="recipe-detail-actions">
                 <a class="recipe-edit-link" href="/recipes/{{recipe.id}}/edit">Edit Recipe</a>
-
-                <form class="recipe-delete-form" action="/recipes/{{recipe.id}}/delete/" method='post'>
-                    {% csrf_token %}
-                    <button>Delete Recipe</button>
-                </form>
+                <a class="recipe-delete-link" href="/recipes/{{recipe.id}}/delete/">Delete Recipe</a>
             </div>
             {% endif %}
         </section>
@@ -51,10 +47,7 @@
                         {% if user == one_review.user %}
                         <div class="recipe-review-actions">
                             <a href="/reviews/{{one_review.id}}/edit">Edit Review</a>
-                            <form class="recipe-review-delete" action="/reviews/{{one_review.id}}/delete/" method='post'>
-                                {% csrf_token %}
-                                <button>Delete Review</button>
-                            </form>
+                            <a class="recipe-review-delete-link" href="/reviews/{{one_review.id}}/delete/">Delete Review</a>
                         </div>
                         {% endif %}
                     </article>

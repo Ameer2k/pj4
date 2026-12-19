@@ -167,7 +167,7 @@
 
 .recipe-write-review:focus-visible,
 .recipe-review-actions a:focus-visible,
-.recipe-review-delete button:focus-visible {
+.recipe-review-delete-link:focus-visible {
     outline: 3px solid #9dbb9c;
     outline-offset: 3px;
 }
@@ -206,23 +206,19 @@
     margin-top: 18px;
 }
 
-.recipe-review-delete {
-    margin: 0;
-}
-
-.recipe-review-delete button {
+.recipe-review-delete-link {
     padding: 9px 14px;
     border: 1px solid #e0c6c1;
     border-radius: 999px;
     background: #fff;
     color: #9a4037;
-    cursor: pointer;
-    font: inherit;
+    display: inline-block;
     font-size: 0.9rem;
     font-weight: 650;
+    text-decoration: none;
 }
 
-.recipe-review-delete button:hover {
+.recipe-review-delete-link:hover {
     background: #fbefed;
 }
 

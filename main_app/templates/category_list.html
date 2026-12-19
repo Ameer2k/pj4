@@ -1,14 +1,22 @@
 {% extends "base.html" %}
+{% load static %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'main_app/category-pages.css' %}">
+{% endblock extra_css %}
 
 {% block content %}
-    <h1>All Categories</h1>
-    {% for one_category in categories %}
-        <p>Name: {{one_category.name}}</p>
-        <a href="/categories/{{one_category.id}}">See Category Details</a>
-
-
-        {% empty %}
-        <p>No Categories Yet</p>
-    {% endfor %}
+    <main class="category-page">
+        <h1 class="category-page-title">All Categories</h1>
+        <div class="category-grid">
+            {% for one_category in categories %}
+                <article class="category-card">
+                    <h2>{{one_category.name}}</h2>
+                    <a class="category-card-link" href="/categories/{{one_category.id}}">See Category Details</a>
+                </article>
+            {% empty %}
+                <p class="category-empty">No Categories Yet</p>
+            {% endfor %}
+        </div>
+    </main>
 {% endblock content %}

@@ -1,0 +1,59 @@
+.confirm-delete-page {
+    max-width: 620px;
+    margin: 4rem auto;
+    padding: clamp(24px, 5vw, 40px);
+    border: 1px solid #eadbd7;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(38, 51, 44, 0.07);
+    color: #26332c;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-align: center;
+}
+
+.confirm-delete-page h1 {
+    margin: 0 0 24px;
+    color: #773c34;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+.confirm-delete-form {
+    margin: 0;
+}
+
+.confirm-delete-form button {
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #a34238;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.confirm-delete-form button:hover {
+    transform: translateY(-1px);
+    background: #87362e;
+}
+
+.confirm-delete-form button:focus-visible {
+    outline: 3px solid #d5a39d;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .confirm-delete-page {
+        margin: 2rem 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confirm-delete-form button {
+        transition: none;
+    }
+}
