@@ -1,19 +1,21 @@
 {% extends "base.html" %}
+{% load static %}
 
 
 {% block content %}
-    <h1>Welcome to Recipe Box</h1>
-    <p>Share your favourite recipes and discover new ones.</p>
+    <link rel="stylesheet" href="{% static 'main_app/homepage.css' %}">
+    <h1 class="homepage-title">Welcome to Recipe Box</h1>
+    <p class="homepage-intro">Share your favourite recipes and discover new ones.</p>
 
-    <h2>Latest Recipes</h2>
+    <h2 class="homepage-section-title">Latest Recipes</h2>
     {% for one_recipe in recipes %}
-        <p>Title: {{one_recipe.title}}</p>
-        <p>Category: {{one_recipe.category.name}}</p>
-        <p>By: {{one_recipe.created_by.username}}</p>
-        <a href="/recipes/{{one_recipe.id}}">See Recipe Details</a>
+        <p class="homepage-recipe-title">Title: {{one_recipe.title}}</p>
+        <p class="homepage-recipe-category">Category: {{one_recipe.category.name}}</p>
+        <p class="homepage-recipe-author">By: {{one_recipe.created_by.username}}</p>
+        <a class="homepage-recipe-link" href="/recipes/{{one_recipe.id}}">See Recipe Details</a>
 
 
         {% empty %}
-        <p>No Recipes Yet</p>
+        <p class="homepage-empty">No Recipes Yet</p>
     {% endfor %}
 {% endblock content %}
